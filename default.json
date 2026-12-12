@@ -21,6 +21,12 @@
       "allowedVersions": "<3.13"
     },
     {
+      "description": "Keep GitHub-hosted runners on Ubuntu 24.04, like the self-hosted machines",
+      "matchDatasources": ["github-runners"],
+      "matchPackageNames": ["ubuntu"],
+      "enabled": false
+    },
+    {
       "description": "Group dev tooling into one weekly PR",
       "matchDepTypes": ["dev"],
       "matchManagers": ["pep621"],
