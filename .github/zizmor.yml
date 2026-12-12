@@ -1,0 +1,7 @@
+# Own reusable workflows are trusted by tag; everything else must be pinned to a commit SHA.
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "zha-academy/*": ref-pin
+        "*": hash-pin

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "zha-academy shared Renovate preset. Use: {\"extends\": [\"local>zha-academy/.github\"]}",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommits",
+    ":dependencyDashboard"
+  ],
+  "timezone": "America/Los_Angeles",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 5,
+  "labels": ["dependencies"],
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
+  "pre-commit": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Stay on Python 3.12 until the platform moves",
+      "matchDepNames": ["python"],
+      "allowedVersions": "<3.13"
+    },
+    {
+      "description": "Group dev tooling into one weekly PR",
+      "matchDepTypes": ["dev"],
+      "matchManagers": ["pep621"],
+      "groupName": "python dev tooling"
+    },
+    {
+      "description": "Group pre-commit hook bumps",
+      "matchManagers": ["pre-commit"],
+      "groupName": "pre-commit hooks"
+    },
+    {
+      "description": "Group GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions"
+    },
+    {
+      "description": "Majors wait a week and never automerge",
+      "matchUpdateTypes": ["major"],
+      "minimumReleaseAge": "7 days",
+      "automerge": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+# Shared hooks. Consumers add:
+#   - repo: https://github.com/zha-academy/.github
+#     rev: v1.0.0
+#     hooks: [{id: no-large-artifacts}, {id: no-employer-namespace}, {id: no-agent-hidden-notes}, {id: no-agents-false-notes},
+#             {id: no-pip-install}, {id: no-requirements-txt}]
+- id: no-large-artifacts
+  name: no model weights or datasets in git (use DVC / MLflow)
+  language: fail
+  entry: "Model weights and datasets belong in DVC or MLflow, not git:"
+  files: '\.(pt|pth|onnx|tflite|safetensors|ckpt|bin|h5|parquet|npy|npz)$'
+
+- id: no-employer-namespace
+  name: no employer package namespaces
+  language: script
+  entry: hooks/no_employer_namespace.py
+  types: [text]
+
+- id: no-agent-hidden-notes
+  name: no vault inbox notes outside the vault
+  language: fail
+  entry: "Vault inbox notes never leave the vault:"
+  files: '(^|/)notes/inbox/'
+
+- id: no-agents-false-notes
+  name: no notes marked agents:false outside the vault
+  language: pygrep
+  entry: '^agents:\s*false\b'
+  files: '\.md$'
+
+- id: no-pip-install
+  name: no bare pip installs (use uv add / uv sync)
+  language: pygrep
+  entry: '(?<!uv )\bpip3?\s+install\b'
+  files: '(^|/)(Dockerfile[^/]*|Makefile|[^/]*\.(sh|bash|ya?ml|md|toml|cfg))$'
+
+- id: no-requirements-txt
+  name: no requirements.txt (pyproject.toml + uv.lock are the only dependency source)
+  language: fail
+  entry: "Declare dependencies with uv add; uv.lock pins them:"
+  files: '(^|/)requirements[^/]*\.(txt|in)$'
