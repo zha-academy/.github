@@ -9,7 +9,7 @@
   ],
   "timezone": "America/Los_Angeles",
   "schedule": ["before 6am on monday"],
-  "minimumReleaseAge": "3 days",
+  "minimumReleaseAge": "7 days",
   "prConcurrentLimit": 5,
   "labels": ["dependencies"],
   "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on monday"] },
