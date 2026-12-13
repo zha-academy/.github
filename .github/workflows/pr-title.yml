@@ -1,0 +1,43 @@
+# Reusable PR title check for zha-academy repos. PRs are squash-merged with the PR title as the
+# commit on main, so the title must be a conventional commit: "feat: ...", "fix(api): ...".
+# Callers: uses: zha-academy/.github/.github/workflows/pr-title.yml@v1, from a workflow that runs
+# on pull_request (types opened, edited, reopened, synchronize) and grants pull-requests: read.
+# The required check is "<caller job id> / conventional".
+name: pr-title
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  conventional:
+    # A merge queue run has no PR to read; the title was checked on the PR, so skip (a skipped
+    # required check counts as passed).
+    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_target'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            revert
+            deps
+            docs
+            chore
+            ci
+            build
+            refactor
+            test
+            style
+          requireScope: false
+          subjectPattern: ^(?![A-Z]).+$
+          subjectPatternError: |
+            Start the subject "{subject}" with a lowercase letter, like "fix: keep uv.lock in sync".

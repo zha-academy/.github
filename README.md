@@ -6,6 +6,7 @@ it holds no secrets, and public lets CI and pre-commit fetch it without tokens.
 | What | Where | How to use |
 |---|---|---|
 | Python CI | `.github/workflows/python-ci.yml` | `uses: zha-academy/.github/.github/workflows/python-ci.yml@v1` |
+| PR title check | `.github/workflows/pr-title.yml` | `uses: zha-academy/.github/.github/workflows/pr-title.yml@v1`, on `pull_request`, with `pull-requests: read` |
 | Renovate preset | `default.json` | `{"extends": ["local>zha-academy/.github"]}` |
 | Pre-commit hooks | `.pre-commit-hooks.yaml` | `repo: https://github.com/zha-academy/.github`, `rev: v1.0.0` |
 | Org profile | `profile/README.md` | Shown on github.com/zha-academy |
