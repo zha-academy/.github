@@ -27,8 +27,8 @@
       "enabled": false
     },
     {
-      "description": "Group dev tooling into one weekly PR",
-      "matchDepTypes": ["dev"],
+      "description": "Group dev tooling into one weekly PR. pep621 tags [dependency-groups] and [tool.uv] dev-dependencies with these depTypes, never \"dev\"",
+      "matchDepTypes": ["dependency-groups", "tool.uv.dev-dependencies"],
       "matchManagers": ["pep621"],
       "groupName": "python dev tooling"
     },
